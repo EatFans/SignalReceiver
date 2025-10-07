@@ -18,7 +18,8 @@ public class SignalReceiverApplication {
         app.setWebApplicationType(WebApplicationType.SERVLET);
         app.setDefaultProperties(java.util.Map.of(
                 "server.port", cli.getPort(),
-                "app.config.path", cli.getConfigPath()
+                "app.config.path", cli.getConfigPath(),
+                "spring.main.banner-mode", "off"
         ));
         logger.info("配置文件路径"+ cli.getConfigPath());
         logger.info("服务器端口"+cli.getPort());
