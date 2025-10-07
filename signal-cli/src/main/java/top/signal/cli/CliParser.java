@@ -1,4 +1,4 @@
-package top.signal;
+package top.signal.cli;
 
 import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
