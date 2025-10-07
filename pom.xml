@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>top.signal</groupId>
+    <artifactId>signal</artifactId>
+    <version>1.0.0</version>
+
+    <name>signal</name>
+    <description>命令接收器</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>17</java.version>
+        <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
+        <signal.version>1.0.0</signal.version>
+        <spring.boot.version>3.3.4</spring.boot.version>
+        <!-- 新增：统一管理 JCommander 版本 -->
+        <jcommander.version>1.82</jcommander.version>
+    </properties>
+
+    <!-- 依赖声明 -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-cli</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-api</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-config</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-common</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-framework</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-plugin</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>top.signal</groupId>
+                <artifactId>signal-service</artifactId>
+                <version>${signal.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <modules>
+        <module>signal-cli</module>
+        <module>signal-api</module>
+        <module>signal-config</module>
+        <module>signal-common</module>
+        <module>signal-framework</module>
+        <module>signal-plugin</module>
+        <module>signal-service</module>
+    </modules>
+    <packaging>pom</packaging>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.1</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>public</id>
+            <name>aliyun nexus</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>public</id>
+            <name>aliyun nexus</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+
+</project>
