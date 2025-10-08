@@ -18,8 +18,8 @@
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
         <signal.version>1.0.0</signal.version>
         <spring.boot.version>3.3.4</spring.boot.version>
-        <!-- 新增：统一管理 JCommander 版本 -->
         <jcommander.version>1.82</jcommander.version>
+        <pf4j.version>3.12.0</pf4j.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -31,6 +31,13 @@
                 <version>${spring.boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <!-- 插件 -->
+            <dependency>
+                <groupId>org.pf4j</groupId>
+                <artifactId>pf4j</artifactId>
+                <version>${pf4j.version}</version>
             </dependency>
 
             <dependency>

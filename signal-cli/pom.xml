@@ -23,5 +23,10 @@
             <groupId>top.signal</groupId>
             <artifactId>signal-framework</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>org.pf4j</groupId>
+            <artifactId>pf4j</artifactId>
+        </dependency>
     </dependencies>
 </project>

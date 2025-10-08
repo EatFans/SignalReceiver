@@ -1,11 +1,15 @@
 package top.signal;
 
+import org.pf4j.DefaultPluginManager;
+import org.pf4j.PluginManager;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import top.signal.cli.CliParser;
 import top.signal.common.config.CliConfig;
+
+import java.nio.file.Paths;
 
 @SpringBootApplication
 public class SignalReceiverApplication {
@@ -14,6 +18,7 @@ public class SignalReceiverApplication {
 
         SpringApplication app = new SpringApplication(SignalReceiverApplication.class);
         app.setWebApplicationType(WebApplicationType.SERVLET);
+        app.addInitializers(new SignalReceiverInitializer());
         app.setDefaultProperties(java.util.Map.of(
                 "server.port", cli.getPort(),
                 "app.config.path", cli.getConfigPath(),
@@ -24,5 +29,10 @@ public class SignalReceiverApplication {
         cliConfig.setPort(cli.getPort());
         cliConfig.setConfigPath(cli.getConfigPath());
         cliConfig.setLogPath(cli.getLogPath());
+
+        // 插件加载
+        PluginManager pluginManager = new DefaultPluginManager(Paths.get("plugin"));
+        pluginManager.loadPlugins();
+        pluginManager.startPlugins();
     }
 }
