@@ -1,16 +1,14 @@
 package top.signal;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
 import top.signal.cli.CliParser;
+import top.signal.common.config.CliConfig;
 
 @SpringBootApplication
 public class SignalReceiverApplication {
-    private static Logger logger = LoggerFactory.getLogger(SignalReceiverApplication.class);
-
     public static void main(String[] args){
         CliParser cli = CliParser.parser(args);
 
@@ -19,10 +17,12 @@ public class SignalReceiverApplication {
         app.setDefaultProperties(java.util.Map.of(
                 "server.port", cli.getPort(),
                 "app.config.path", cli.getConfigPath(),
-                "spring.main.banner-mode", "off"
+                "spring.main.banner-mode", cli.getSpringBanner()
         ));
-        logger.info("配置文件路径"+ cli.getConfigPath());
-        logger.info("服务器端口"+cli.getPort());
-        app.run(args);
+        ConfigurableApplicationContext context = app.run(args);
+        CliConfig cliConfig = context.getBean(CliConfig.class);
+        cliConfig.setPort(cli.getPort());
+        cliConfig.setConfigPath(cli.getConfigPath());
+        cliConfig.setLogPath(cli.getLogPath());
     }
 }

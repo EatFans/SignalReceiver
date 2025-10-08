@@ -19,6 +19,8 @@ public class CliParser {
     @Parameter(names = {"--log", "-l"}, description = "日志路径")
     private String logPath;
 
+    private String springBanner = "off";
+
     public static CliParser parser(String[] args){
         CliParser parser = new CliParser();
         JCommander.newBuilder().addObject(parser).build().parse(args);
@@ -35,5 +37,9 @@ public class CliParser {
 
     public String getLogPath() {
         return logPath;
+    }
+
+    public String getSpringBanner(){
+        return springBanner;
     }
 }
