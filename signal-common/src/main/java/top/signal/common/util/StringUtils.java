@@ -15,4 +15,12 @@ public class StringUtils {
     public static boolean isEmpty(String str){
         return str == null || str.isEmpty();
     }
+
+    /**
+     * 检查字符串是否为空
+     * @param str 字符串
+     */
+    public static boolean isBlank(String str){
+        return str.isBlank();
+    }
 }
