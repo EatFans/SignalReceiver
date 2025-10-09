@@ -18,7 +18,13 @@ public class SignalReceiverApplication {
 
         SpringApplication app = new SpringApplication(SignalReceiverApplication.class);
         app.setWebApplicationType(WebApplicationType.SERVLET);
-        app.addInitializers(new SignalReceiverInitializer());
+        app.addInitializers(new SignalReceiverInitializer(
+                new CliConfig()
+                        .setPort(cli.getPort())
+                        .setConfigPath(cli.getConfigPath())
+                        .setLogPath(cli.getLogPath())
+            )
+        );
         app.setDefaultProperties(java.util.Map.of(
                 "server.port", cli.getPort(),
                 "app.config.path", cli.getConfigPath(),
