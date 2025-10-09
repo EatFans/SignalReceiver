@@ -1,6 +1,5 @@
 package top.signal;
 
-import org.slf4j.Logger;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 
