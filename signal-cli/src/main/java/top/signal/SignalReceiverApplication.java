@@ -10,6 +10,8 @@ import top.signal.cli.CliParser;
 import top.signal.common.config.CliConfig;
 
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @SpringBootApplication
 public class SignalReceiverApplication {
@@ -25,9 +27,11 @@ public class SignalReceiverApplication {
                         .setLogPath(cli.getLogPath())
             )
         );
+        String logFile = Paths.get(cli.getLogPath(), LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")) + ".log").toString();
         app.setDefaultProperties(java.util.Map.of(
                 "server.port", cli.getPort(),
                 "app.config.path", cli.getConfigPath(),
+                "logging.file.name", logFile,
                 "spring.main.banner-mode", cli.getSpringBanner()
         ));
         ConfigurableApplicationContext context = app.run(args);

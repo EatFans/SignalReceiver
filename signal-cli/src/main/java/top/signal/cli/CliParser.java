@@ -2,6 +2,7 @@ package top.signal.cli;
 
 import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
+import top.signal.common.util.StringUtils;
 
 /**
  * 启动参数解析
@@ -24,6 +25,8 @@ public class CliParser {
     public static CliParser parser(String[] args){
         CliParser parser = new CliParser();
         JCommander.newBuilder().addObject(parser).build().parse(args);
+        if (StringUtils.isEmpty(parser.getLogPath()) || StringUtils.isBlank(parser.getLogPath()))
+            parser.setLogPath("logs");
         return parser;
     }
 
@@ -41,6 +44,10 @@ public class CliParser {
 
     public String getSpringBanner(){
         return springBanner;
+    }
+
+    private void setLogPath(String logPath){
+        this.logPath = logPath;
     }
 
 }

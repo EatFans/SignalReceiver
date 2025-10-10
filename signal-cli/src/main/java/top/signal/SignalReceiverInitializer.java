@@ -1,5 +1,6 @@
 package top.signal;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import top.signal.common.config.CliConfig;
@@ -11,6 +12,7 @@ import top.signal.common.util.StringUtils;
  *
  * @author Fan
  */
+@Slf4j
 public class SignalReceiverInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
     private CliConfig cliConfig;
@@ -25,14 +27,9 @@ public class SignalReceiverInitializer implements ApplicationContextInitializer<
 
     @Override
     public void initialize(ConfigurableApplicationContext applicationContext) {
-        System.out.println("初始化中");
-        System.out.println(cliConfig.getPort());
-        System.out.println(cliConfig.getConfigPath());
-        System.out.println(cliConfig.getLogPath());
-
+        log.info("Initialize the operating environment");
         // 检查配置文件是否存在
         SystemInitializer.checkConfigPaths(cliConfig.getConfigPath());
-
         // 检查根目录下plugin目录
         SystemInitializer.checkFolder(cliConfig.getPluginFolderPath());
 
@@ -43,5 +40,7 @@ public class SignalReceiverInitializer implements ApplicationContextInitializer<
             // 检查当前工作目录是否存在logs文件目录
             SystemInitializer.checkFolder(cliConfig.getLogFolderPath());
         }
+
+        log.info("Initialization of the operating environment is completed");
     }
 }
