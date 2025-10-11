@@ -20,6 +20,7 @@
         <spring.boot.version>3.3.4</spring.boot.version>
         <jcommander.version>1.82</jcommander.version>
         <pf4j.version>3.12.0</pf4j.version>
+        <snakeyaml.version>2.3</snakeyaml.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -31,6 +32,12 @@
                 <version>${spring.boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${snakeyaml.version}</version>
             </dependency>
 
             <!-- 插件 -->
