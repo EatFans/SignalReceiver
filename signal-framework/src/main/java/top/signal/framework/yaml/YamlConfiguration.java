@@ -1,4 +1,4 @@
-package top.signal.common.yaml;
+package top.signal.framework.yaml;
 
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;

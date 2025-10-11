@@ -21,8 +21,9 @@ public class SystemStartedEventListener implements ApplicationListener<Applicati
     @Override
     public void onApplicationEvent(ApplicationStartedEvent event) {
         log.info("SpringBoot启动事件");
-        // TODO:
 
+        // 注册命令监听器
+        // ls
 
     }
 }

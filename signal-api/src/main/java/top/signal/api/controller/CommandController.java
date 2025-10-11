@@ -30,15 +30,18 @@ public class CommandController {
      */
     @PostMapping("/exec")
     public ActionResult exec(@RequestBody CommandRequest request){
-        // 检查命令是否注册
         CommandExecutor executor = commandManager.getCommandExecutor(request.getName());
+        // 检查命令是否注册
         if (!commandManager.isRegistered(request.getName()))
             return ActionResult.error("command not registered");
 
-
+        // 检查指令是否执行成功
+        if (executor.onCommand(
+                request.getName(),
+                request.getArgs().toArray(new String[0])))
+            return ActionResult.error();
 
         return ActionResult.success("测试",commandManager.getClass());
     }
-
 
 }
