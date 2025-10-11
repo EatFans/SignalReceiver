@@ -28,6 +28,11 @@
             <groupId>org.pf4j</groupId>
             <artifactId>pf4j</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>top.signal</groupId>
+            <artifactId>signal-api</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

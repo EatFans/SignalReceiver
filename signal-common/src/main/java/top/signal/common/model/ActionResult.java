@@ -12,7 +12,7 @@ public class ActionResult extends HashMap<String, Object> {
 
     private static final int SUCCESS_CODE = 200;
 
-    private static final int ERROR_CODE = 501;
+    private static final int ERROR_CODE = 500;
 
     private static final String CODE_LABEL = "code";
 
@@ -41,14 +41,20 @@ public class ActionResult extends HashMap<String, Object> {
         return ActionResult.success(msg,null);
     }
 
-    /**
-     * TODO
-     * @param msg
-     * @param data
-     * @return
-     */
+    public static ActionResult success(){
+        return ActionResult.success("Operation successful", null);
+    }
+
     public static ActionResult error(String msg, Object data){
-        return null;
+        return new ActionResult(ERROR_CODE,data,msg);
+    }
+
+    public static ActionResult error(String msg){
+        return ActionResult.error(msg, null);
+    }
+
+    public static ActionResult error(){
+        return ActionResult.error("Operation failed", null);
     }
 
     /**

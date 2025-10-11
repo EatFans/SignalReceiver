@@ -1,8 +1,15 @@
 package top.signal.api.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import top.signal.common.model.ActionResult;
+import top.signal.common.model.CommandRequest;
+import top.signal.framework.command.CommandExecutor;
 import top.signal.framework.command.CommandManager;
+
 
 /**
  * 命令控制器类
@@ -13,10 +20,25 @@ import top.signal.framework.command.CommandManager;
 @RequestMapping("/command")
 public class CommandController {
 
+    @Autowired
     private CommandManager commandManager;
 
-    public CommandController(CommandManager commandManager){
-        this.commandManager = commandManager;
+    /**
+     * 命令执行
+     * @param request 命令请求
+     * @return 返回执行结果
+     */
+    @PostMapping("/exec")
+    public ActionResult exec(@RequestBody CommandRequest request){
+        // 检查命令是否注册
+        CommandExecutor executor = commandManager.getCommandExecutor(request.getName());
+        if (!commandManager.isRegistered(request.getName()))
+            return ActionResult.error("command not registered");
+
+
+
+        return ActionResult.success("测试",commandManager.getClass());
     }
+
 
 }
