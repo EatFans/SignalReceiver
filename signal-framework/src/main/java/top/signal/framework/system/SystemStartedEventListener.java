@@ -6,7 +6,6 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
-import top.signal.common.config.AppConfig;
 import top.signal.common.config.CliConfig;
 
 /**
