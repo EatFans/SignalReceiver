@@ -127,12 +127,10 @@ public class YamlConfiguration {
      */
     public boolean getBoolean(String key) {
         Object value = getValueByPath(key);
-        if (value instanceof Boolean bool) {
+        if (value instanceof Boolean bool)
             return bool;
-        }
-        if (value != null) {
+        if (value != null)
             return Boolean.parseBoolean(String.valueOf(value));
-        }
         return false;
     }
 
@@ -145,7 +143,8 @@ public class YamlConfiguration {
         Object current = data;
 
         for (String part : parts) {
-            if (!(current instanceof Map)) return null;
+            if (!(current instanceof Map))
+                return null;
             current = ((Map<String, Object>) current).get(part);
             if (current == null) return null;
         }

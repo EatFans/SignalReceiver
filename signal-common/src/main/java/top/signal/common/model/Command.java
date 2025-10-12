@@ -11,7 +11,28 @@ import java.util.List;
  */
 @Data
 public class Command {
+    private String name;
     private String description;
     private List<String> params;
     private List<String> steps;
+
+    public Command name(String name){
+        this.name = name;
+        return this;
+    }
+
+    public Command description(String description){
+        this.description = description;
+        return this;
+    }
+
+    public Command params(List<String> params){
+        this.params = params;
+        return this;
+    }
+
+    public Command steps(List<String> steps){
+        this.steps = steps;
+        return this;
+    }
 }
