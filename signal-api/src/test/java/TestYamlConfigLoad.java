@@ -3,7 +3,9 @@ import top.signal.framework.yaml.YamlConfiguration;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * yaml配置文件加载测试
@@ -27,10 +29,12 @@ public class TestYamlConfigLoad {
             Object descObj = conf.get("description");
             String description = descObj == null ? "" : String.valueOf(descObj);
 
-            List<String> params = new ArrayList<>();
+            Map<String, Object> params = new LinkedHashMap<>();
             Object p = conf.get("params");
-            if (p instanceof List<?> lp) {
-                for (Object o : lp) params.add(String.valueOf(o));
+            if (p instanceof Map<?, ?> pm) {
+                for (Map.Entry<?, ?> e : pm.entrySet()) {
+                    params.put(String.valueOf(e.getKey()), e.getValue());
+                }
             }
 
             List<String> steps = new ArrayList<>();

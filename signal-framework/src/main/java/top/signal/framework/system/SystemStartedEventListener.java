@@ -40,7 +40,7 @@ public class SystemStartedEventListener implements ApplicationListener<Applicati
     }
 
     /**
-     * 注册内置的全部命令监听器
+     * 注册内置的全部配置文件中命令的监听器
      */
     private void registerSystemCommands(){
         List<Command> commands = appConfig.getCommands();

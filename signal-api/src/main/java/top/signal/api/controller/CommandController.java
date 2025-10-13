@@ -5,12 +5,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import top.signal.common.config.AppConfig;
 import top.signal.common.model.ActionResult;
 import top.signal.common.model.Command;
 import top.signal.common.model.CommandRequest;
 import top.signal.framework.command.CommandExecutor;
 import top.signal.framework.command.CommandManager;
-
 
 
 /**
@@ -24,6 +24,9 @@ public class CommandController {
 
     @Autowired
     private CommandManager commandManager;
+
+    @Autowired
+    private AppConfig appConfig;
 
     /**
      * 命令执行
@@ -39,9 +42,10 @@ public class CommandController {
         // 执行命令
         Command command = commandManager.getCommand(request.getName());
         CommandExecutor executor = commandManager.getCommandExecutor(command);
+        // 命令结果
         String result = executor.onCommand(command);
 
-        return ActionResult.success("测试",result);
+        return ActionResult.success("测试",appConfig.getCommands());
     }
 
 }
