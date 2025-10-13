@@ -1,6 +1,6 @@
 package top.signal.framework.command;
 
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -42,4 +42,37 @@ public class ParameterResolver {
         return stringBuffer.toString();
     }
 
+    /**
+     * 解析整个命令步骤列表
+     * @param steps 命令列表
+     * @param params 参数
+     * @return 返回解析好的命令列表
+     */
+    public static List<String> resolveSteps(List<String> steps, Map<String, Object> params){
+        if (steps == null || steps.isEmpty())
+            return Collections.emptyList();
+        List<String> resolved = new ArrayList<>();
+        for (String step : steps)
+            resolved.add(resolveString(step,params));
+        return resolved;
+    }
+
+    /**
+     * 递归解析
+     * 用于当参数本身含有嵌套变量时：
+     * env: prod
+     * path: "/opt/${env}"
+     */
+    public static Map<String, Object> resolveParams(Map<String, Object> params) {
+        Map<String, Object> resolved = new LinkedHashMap<>();
+        for (Map.Entry<String, Object> entry : params.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof String str) {
+                resolved.put(entry.getKey(), resolveString(str, params));
+            } else {
+                resolved.put(entry.getKey(), value);
+            }
+        }
+        return resolved;
+    }
 }
