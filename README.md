@@ -2,7 +2,7 @@
 
 ## 使用
 ```
-java -jar SignalReceiver --config <配置文件路径> --port <端口> --log <日志路径>
+java -jar signal-cli --config <配置文件路径> --port <端口> --log <日志路径>
 ```
 
 ```yaml
