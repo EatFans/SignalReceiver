@@ -45,7 +45,7 @@ public class CommandController {
         // 命令结果
         String result = executor.onCommand(command);
 
-        return ActionResult.success("测试",appConfig.getCommands());
+        return ActionResult.success("测试",result);
     }
 
 
